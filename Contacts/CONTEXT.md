@@ -1,0 +1,19 @@
+# Contacts
+
+Une fiche par personne. On y note ce qui aide à se souvenir de quelqu'un et à reprendre contact.
+
+## Format
+
+Fichier `prenom-nom.md`, à partir du modèle `_modele.md`. Le bas de la fiche est un historique daté : on ajoute, on n'efface pas.
+
+## Règles
+
+- Avant de créer une fiche, cherche si la personne existe déjà (même nom, nom proche, même entreprise) ; si oui, complète-la.
+- Chaque nouvelle interaction (rendez-vous, message, info) ajoute une ligne datée à l'historique.
+- N'écris que ce qui a été dit.
+
+## À éviter
+
+- Créer un doublon (« lea-fontaine.md » et « lea-f.md ») : cherche d'abord.
+- Choisir seul entre deux personnes possibles (prénom seul, deux « Léa ») : demande laquelle.
+- Supposer un métier, un lien ou une opinion qui n'a pas été dit.
