@@ -17,10 +17,13 @@ Et vous pouvez ouvrir n'importe quel dossier pour voir exactement ce qu'il sait.
 
 ### Vous n'avez jamais utilisé d'agent
 
-1. **Créez un compte** sur github.com (gratuit).
-2. **Copiez ce gabarit chez vous.** Sur cette page GitHub, cliquez sur **Use this template**, puis **Create a new repository**. Donnez-lui un nom (par exemple `mon-agent`) et cochez **Private** : ce seront vos données personnelles. Cliquez sur **Create repository**.
-3. **Ouvrez Claude Code** sur claude.ai/code (ordinateur ou téléphone). La première fois, il vous demande d'accéder à GitHub : acceptez, puis choisissez votre dépôt `mon-agent`.
-4. **Écrivez :** « On commence. » L'agent vous pose quelques questions, une à la fois, et configure tout avec vous : votre prénom, votre ville, les domaines à garder, vos catégories de budget, l'heure du brief. Puis vous faites ensemble votre première commande.
+Suivez **`INSTALLATION.md`**, étape par étape. En résumé :
+
+1. **Créez un compte GitHub** (gratuit).
+2. **Copiez ce gabarit dans un dépôt privé** (`mon-agent`) avec le bouton **Use this template**.
+3. **Prenez un abonnement Claude** qui inclut Claude Code.
+4. **Branchez GitHub sur Claude Code** : reliez les deux comptes, puis donnez à Claude l'accès à `mon-agent`, et seulement à lui.
+5. **Écrivez « On commence. »** L'agent vous pose quelques questions, une à la fois, et configure tout avec vous. Puis vous faites ensemble votre première commande.
 
 ### Vous connaissez déjà les agents
 
@@ -68,6 +71,7 @@ Le fonctionnement complet (les couches, chaque dossier, le cloud, changer d'agen
 AGENTS.md            la carte : où va chaque demande, règles, nommage
 CLAUDE.md            renvoie à AGENTS.md (pour Claude Code)
 Profil.md            qui vous êtes, votre ville et fuseau, vos préférences
+INSTALLATION.md      l'installation pas à pas, pour débuter
 ARCHITECTURE.md      comment le système est construit
 .claude/skills/      premier-demarrage, brief-du-matin, ingerer-source
 Agenda/              agenda.md

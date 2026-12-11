@@ -16,6 +16,11 @@ Salue en une phrase, puis pose une seule question :
 Si la personne dit déjà « mode rapide » ou « mode guidé », ne pose pas la question.
 Note la réponse dans `Profil.md` (« Niveau avec les agents ») : elle règle le niveau d'explication pour toutes les conversations suivantes.
 
+## 0 bis. Vérifier l'accès à GitHub (les deux niveaux)
+
+Avant les questions, vérifie que tu peux enregistrer dans le dépôt : `git pull --rebase`, puis `git push` (`git push --dry-run` si rien n'est à envoyer). Ne dis rien à la personne si ça marche.
+Si c'est refusé, arrête-toi et explique simplement : Claude n'a pas encore le droit d'écrire dans ce dépôt. Renvoie à l'étape 4 de `INSTALLATION.md` (relier GitHub sur claude.ai/connect-github, puis installer l'application Claude sur GitHub pour ce dépôt seulement), puis demande de rouvrir une conversation. Ne configure rien tant que l'enregistrement ne marche pas : tout serait perdu.
+
 ## 1. Niveau guidé (débutant)
 
 Règles de ton : une seule question par message ; des mots simples ; chaque mot technique expliqué en une phrase la première fois (dossier, fichier, enregistrer) ; propose toujours une réponse par défaut, que la personne peut accepter d'un « oui ».

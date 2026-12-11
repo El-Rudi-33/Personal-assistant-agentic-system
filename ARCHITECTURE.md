@@ -27,6 +27,8 @@ C'est voulu : vous pouvez ouvrir un dossier et voir exactement ce qu'il sait, et
 
 ## Le premier démarrage
 
+Avant, hors de l'agent : le compte GitHub, la copie privée du gabarit et le branchement de GitHub sur Claude Code (`INSTALLATION.md`, étapes 1 à 4). L'agent ne peut pas guider ces étapes : il n'a pas encore accès au dépôt. Sa première action est de vérifier qu'il peut y enregistrer.
+
 À la première conversation, `Profil.md` contient encore « [à remplir] ». La carte dit alors à l'agent de lancer le skill `premier-demarrage`.
 Il demande d'abord si vous avez déjà utilisé un agent :
 
