@@ -9,6 +9,8 @@ Rempli au premier démarrage (skill `premier-demarrage`). Modifiable à tout mom
 - **Monnaie :** [à remplir] (ex. CHF, EUR)
 - **Niveau avec les agents :** [à remplir] (débutant ou habitué ; règle le niveau d'explication)
 - **Heure du brief du matin :** [à remplir]
+- **Connecteurs :** [à remplir] (ex. aucun, Google Agenda)
+- **Vidéos YouTube (Supadata) :** [à remplir] (actif, plus tard ou non)
 
 ## Domaines actifs
 
@@ -16,4 +18,4 @@ Rempli au premier démarrage (skill `premier-demarrage`). Modifiable à tout mom
 
 ## Préférences
 
-- [à remplir] (ex. « réponses courtes », « tutoie-moi », « la semaine commence le lundi »)
+- [à remplir] (ex. « aucune », « réponses très courtes », « tutoie-moi »)

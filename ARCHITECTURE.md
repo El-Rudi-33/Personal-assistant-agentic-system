@@ -1,6 +1,6 @@
 # Architecture du système
 
-Ce document décrit comment le système est construit : les couches, chaque dossier, chaque fichier, et le trajet d'une demande.
+Ce document décrit comment le système est construit : les couches, chaque dossier, chaque fichier, et le trajet d'une demande. Il décrit le gabarit complet, même si vous avez retiré des domaines.
 Pour l'installer et s'en servir, lisez le `README.md`. Ici, c'est la carte du moteur.
 
 ## En une phrase
@@ -43,7 +43,7 @@ L'agent ne lit pas tout. Il lit par couches, de la plus générale à la plus pr
 
 | Couche | Fichier | Quand l'agent le lit | Contenu |
 |---|---|---|---|
-| 0. Entrée | `CLAUDE.md` | à chaque conversation, automatiquement | une seule ligne : `@AGENTS.md` (renvoie à la carte) |
+| 0. Entrée | `CLAUDE.md` | à chaque conversation, automatiquement | deux lignes : `@AGENTS.md` et `@Profil.md` (charge la carte et le profil) |
 | 1. Carte | `AGENTS.md` | à chaque conversation | les dossiers, la table « si la demande contient… va à… lis… skill… », les règles communes, le nommage, le format des tâches |
 | 2. Identité | `Profil.md` | à chaque conversation | votre prénom, votre ville, votre fuseau horaire, vos préférences, votre niveau avec les agents |
 | 3. Règles du dossier | `<Dossier>/CONTEXT.md` | quand il entre dans ce dossier | format des fichiers du dossier, étapes à suivre, cas où il doit demander |
@@ -61,8 +61,8 @@ Exemple : « Déjeuner avec Léa Fontaine jeudi à 12 h 30, on s'est rencontrés
 2. **L'agent lit la carte.** `AGENTS.md` dit : un rendez-vous va dans `Agenda/`, une personne dans `Contacts/`, un événement dans `Journal/`.
 3. **Il lit votre profil, puis les règles de chaque dossier touché.** `Agenda/CONTEXT.md` : convertir « jeudi » en date exacte dans votre fuseau horaire, une ligne par rendez-vous. `Contacts/CONTEXT.md` : chercher si Léa existe déjà avant de créer une fiche.
 4. **Il écrit.** Une ligne dans `Agenda/agenda.md`, une fiche `Contacts/lea-fontaine.md`, une entrée dans `Journal/quotidien/`.
-5. **Il enregistre dans GitHub** (commit, puis push). Sans cette étape, rien n'est gardé (voir « Où vivent les données »).
-6. **Il répond en une ligne** : ce qu'il a écrit et où.
+5. **Il enregistre dans GitHub**, sur `main` (commit, pull, push). Sans cette étape, rien n'est gardé (voir « Où vivent les données »).
+6. **Il répond en une ligne par fichier** : `fichier → ce qui a été écrit`.
 
 S'il manque une information ou s'il y a un doute (deux contacts « Léa »), il demande avant d'écrire.
 
@@ -141,21 +141,27 @@ Garde-fous : aucun chiffre inventé. Le total du bilan doit être égal au total
 | `index.md` | la liste des pages, une ligne chacune |
 | `ajouts.md` | ce qui a été ajouté et quand ; lu par le brief du matin |
 
+### Vidéos YouTube : Supadata (facultatif)
+
+YouTube bloque souvent les ordinateurs du cloud. Le skill `ingerer-source` récupère donc le texte d'une vidéo par l'API de Supadata (`api.supadata.ai`).
+La clé n'est jamais écrite dans le dépôt : elle est enregistrée comme secret réseau de l'environnement Claude Code (hôte `api.supadata.ai`, en-tête `x-api-key`), et ajoutée aux requêtes au passage. L'agent envoie la valeur `proxy-injected` à la place.
+Sans clé, l'agent demande de coller le texte de la vidéo. Mise en place : `INSTALLATION.md`, étape 9.
+
 ### `.claude/`
 
 | Fichier | Contenu |
 |---|---|
 | `skills/premier-demarrage/SKILL.md` | la configuration de départ, en mode guidé (débutant) ou rapide (habitué) : profil, domaines, budget, brief, première commande |
 | `skills/brief-du-matin/SKILL.md` | lit l'agenda, les objectifs, la to-do, le journal d'hier, le dernier bilan, le wiki récent, et écrit un brief court |
-| `skills/ingerer-source/SKILL.md` | récupère une source, la résume, met à jour les pages du wiki |
+| `skills/ingerer-source/SKILL.md` | récupère une source (page, texte, vidéo YouTube via Supadata), la résume, met à jour les pages du wiki |
 
 ## Où vivent les données
 
 Avec Claude Code sur le web ou le téléphone, chaque conversation tourne dans un ordinateur temporaire, dans le cloud.
 Au début, il copie votre dépôt GitHub. À la fin, cet ordinateur est effacé.
 
-Conséquence : **ce que l'agent écrit n'est gardé que s'il l'enregistre dans GitHub** (commit et push).
-La carte `AGENTS.md` lui demande de le faire après chaque modification.
+Conséquence : **ce que l'agent écrit n'est gardé que s'il l'enregistre dans GitHub**.
+La carte `AGENTS.md` fixe la règle : une seule branche, `main` ; au début de chaque conversation, `git pull --rebase` ; après chaque modification, commit, `git pull --rebase`, puis push. Jamais d'autre branche ni de pull request : une conversation suivante, qui part de `main`, ne verrait pas les changements.
 
 Avantages :
 - **Un historique de tout.** GitHub garde chaque version de chaque fichier. Une erreur de l'agent se répare.
@@ -166,12 +172,12 @@ Ce que ça demande : ne rien déposer de sensible que vous ne voulez pas chez Gi
 
 ## Ce qui tourne tout seul
 
-- **Le brief du matin.** Une tâche planifiée dans Claude Code ouvre une conversation chaque matin, lance le skill `brief-du-matin`, et vous lisez le résultat dans l'appli.
+- **Le brief du matin (recommandé au démarrage).** Une tâche planifiée ouvre une conversation chaque matin avec « Prépare mon brief du matin. » ; l'agent suit `brief-du-matin` et vous lisez le résultat dans l'appli. L'agent peut créer la tâche lui-même, après votre « oui ».
 - **Rien d'autre.** L'agent n'agit que quand vous lui parlez, ou quand une tâche planifiée le lance.
 
 ## Connecteurs (facultatif)
 
-Claude Code peut se brancher sur un agenda ou une messagerie en ligne. L'agent peut alors lire vos vrais rendez-vous ou préparer un message.
+Claude Code peut se brancher sur un agenda ou une messagerie en ligne (claude.ai/customize/connectors, puis une nouvelle conversation). Le premier démarrage le propose. L'agent peut alors lire vos vrais rendez-vous ou préparer un message.
 Règle à garder dans `AGENTS.md` : **aucune action vers l'extérieur sans votre confirmation** (envoyer un message, accepter une invitation, créer un événement partagé).
 Le système marche sans connecteur.
 
@@ -182,7 +188,7 @@ Rien dans les dossiers n'est propre à Claude. Ce sont des fichiers texte avec d
 | Pièce | Propre à Claude Code ? | Avec un autre agent |
 |---|---|---|
 | `AGENTS.md`, les `CONTEXT.md`, les données | non | `AGENTS.md` est un nom de fichier que plusieurs agents lisent d'eux-mêmes (par exemple Codex d'OpenAI) ; sinon, dites-lui « lis `AGENTS.md` d'abord » |
-| `CLAUDE.md` | oui | inutile : il ne fait que renvoyer à `AGENTS.md` |
+| `CLAUDE.md` | oui | inutile : il ne fait que charger `AGENTS.md` et `Profil.md` ; dites à l'autre agent de lire ces deux fichiers |
 | `.claude/skills/` | déclenchement automatique propre à Claude Code | ce sont des procédures en texte : « suis `.claude/skills/brief-du-matin/SKILL.md` » |
 | tâche planifiée, voix, connecteurs | fonctions de l'appli | à refaire avec les outils de l'autre agent |
 
@@ -193,7 +199,7 @@ Ce passage n'a pas été testé avec un autre agent que Claude Code.
 
 1. Créez un dossier (`Lectures/`, `Voyages/`…).
 2. Écrivez son `CONTEXT.md` : à quoi il sert, le format des fichiers, les étapes, les cas où l'agent doit demander. Gardez-le court.
-3. Ajoutez une ligne dans la table de `AGENTS.md` : « si la demande contient… va à… ».
+3. Ajoutez une ligne dans les deux tables de `AGENTS.md` (« Où vivent les choses » et « Route selon la demande »), et le nom du domaine dans `Profil.md`.
 4. Si le brief du matin doit en parler, ajoutez le fichier à lire dans `.claude/skills/brief-du-matin/SKILL.md`.
 
 Ou demandez-le à l'agent : « Crée un domaine Lectures pour noter les livres que je lis. »

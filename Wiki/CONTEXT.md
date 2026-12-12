@@ -18,3 +18,4 @@ Ce que j'apprends, résumé et classé. Je donne une source (lien de vidéo, art
 ## À éviter
 
 - Résumer une vidéo ou une page que tu n'as pas pu lire : dis que tu n'y as pas accès et demande le texte ou la transcription.
+- Les vidéos YouTube passent par Supadata (skill `ingerer-source`) ; sans clé, demande la transcription.

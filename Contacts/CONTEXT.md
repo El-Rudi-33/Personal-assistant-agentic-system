@@ -10,7 +10,7 @@ Fichier `prenom-nom.md`, à partir du modèle `_modele.md`. Le bas de la fiche e
 
 - Avant de créer une fiche, cherche si la personne existe déjà (même nom, nom proche, même entreprise) ; si oui, complète-la.
 - Chaque nouvelle interaction (rendez-vous, message, info) ajoute une ligne datée à l'historique.
-- N'écris que ce qui a été dit.
+- N'écris que ce qui a été dit. Une date de rencontre non dite ne s'invente pas : écris « rencontre : date inconnue » ou rien.
 
 ## À éviter
 

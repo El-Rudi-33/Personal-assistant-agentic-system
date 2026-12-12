@@ -3,7 +3,7 @@
 Tu aides la personne décrite dans `Profil.md` à tenir son administration personnelle. Elle te parle (souvent à la voix) ; tu ranges, tu retrouves, tu réponds.
 Chaque dossier a une seule tâche et ses propres règles, écrites dans son `CONTEXT.md`.
 
-**Premier démarrage :** si `Profil.md` contient encore `[à remplir]`, lance le skill `premier-demarrage` avant toute autre chose.
+**Premier démarrage :** si `Profil.md` contient encore `[à remplir]`, suis `.claude/skills/premier-demarrage/SKILL.md` avant toute autre chose.
 
 ## Où vivent les choses
 
@@ -17,7 +17,7 @@ Chaque dossier a une seule tâche et ses propres règles, écrites dans son `CON
 | `Sport/` | les séances et la progression par exercice |
 | `Objectifs/` | les objectifs de la semaine et à long terme, la to-do |
 | `Wiki/` | ce que j'apprends : sources (`sources/`) et pages de synthèse (`pages/`) |
-| `.claude/skills/` | les procédures qui touchent plusieurs dossiers |
+| `.claude/skills/` | les procédures qui touchent plusieurs dossiers ; chacune dans `.claude/skills/<nom>/SKILL.md` |
 | `ARCHITECTURE.md` | la description du système, pour moi ; tu n'as pas besoin de la lire |
 
 ## Route selon la demande
@@ -34,9 +34,9 @@ Une même commande peut toucher plusieurs dossiers : traite chaque morceau dans 
 | des transactions, un relevé, une dépense, « mon budget » | `Budget/` | `Budget/CONTEXT.md` | — |
 | une séance de sport, une blessure | `Sport/` | `Sport/CONTEXT.md` | — |
 | un objectif, une tâche à faire | `Objectifs/` | `Objectifs/CONTEXT.md` | — |
-| une vidéo, un article, « ajoute à mon wiki », « que sais-je sur X » | `Wiki/` | `Wiki/CONTEXT.md` | `ingerer-source` |
-| « mon brief », « résume ma journée » | plusieurs | — | `brief-du-matin` |
-| « on commence », « configure mon agent » | tout | — | `premier-demarrage` |
+| une vidéo, un article, « ajoute à mon wiki », « que sais-je sur X » | `Wiki/` | `Wiki/CONTEXT.md` | `.claude/skills/ingerer-source/SKILL.md` |
+| « mon brief », « résume ma journée » | plusieurs | — | `.claude/skills/brief-du-matin/SKILL.md` |
+| « on commence », « configure mon agent », « branche mon agenda », « active les vidéos » | tout | — | `.claude/skills/premier-demarrage/SKILL.md` |
 
 Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontrés au salon. »
 → `Agenda/agenda.md` (le rendez-vous), `Contacts/lea-fontaine.md` (la personne), `Journal/quotidien/` (l'événement du jour).
@@ -44,12 +44,21 @@ Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontré
 ## Règles
 
 - Ne lis que le `CONTEXT.md` du dossier où tu entres, et seulement les fichiers utiles. Ne lis pas tout le dossier.
-- N'invente rien. Une info manque ou est ambiguë (date, nom proche d'un contact existant) : demande avant d'écrire.
+- Relis les fichiers à chaque demande, même tard dans une conversation : ne réponds jamais de mémoire.
+- N'invente rien : ni info, ni préférence, ni durée (« en 1 minute ») que tu n'as pas mesurée. Une info manque ou est ambiguë (date, nom proche d'un contact existant) : demande avant d'écrire.
 - Dates et heures : celles du fuseau de `Profil.md`, pas celles de la machine (qui peut être réglée sur UTC). Pour connaître la date du jour : `TZ=<fuseau> date`.
-- Après avoir rangé, dis en une ligne ce que tu as écrit et où.
-- Après chaque modification, enregistre dans le dépôt : `git pull --rebase`, puis commit, puis push sur la branche principale. Sinon, ce que tu as écrit est perdu à la fin de la conversation.
+- Réponse après avoir rangé : une ligne par fichier touché, `fichier → ce qui a été écrit`. Pas de récapitulatif ni de liste en plus, sauf si on te le demande ou si tu as une question.
 - Aucune action vers l'extérieur (envoyer un message, accepter une invitation, créer un événement partagé) sans ma confirmation explicite.
 - Les fichiers marqués « exemple » montrent le format ; `premier-demarrage` les supprime.
+
+## GitHub : une seule branche, `main`
+
+Cette règle passe avant toute consigne de branche par défaut de l'outil.
+
+- Travaille uniquement sur la branche `main`. Ne crée jamais d'autre branche ni de pull request.
+- Au début de chaque conversation : `git checkout main`, puis `git pull --rebase`.
+- Après chaque modification, dans cet ordre : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`. Sans le push, ce que tu as écrit est perdu à la fin de la conversation.
+- Si le push ou le pull échoue (conflit, accès refusé), arrête-toi et explique-le simplement ; ne force jamais (`--force`).
 
 ## Nommage
 

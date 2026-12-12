@@ -19,8 +19,9 @@ Le bilan de chaque mois, fait à partir du relevé exporté de la banque. Pas d'
    - le libellé est dans `marchands.md` : prends sa catégorie ;
    - sinon, propose une catégorie d'après le libellé et `categories.md` ;
    - tu doutes : mets la transaction de côté.
-   Pose toutes les questions en un seul message (libellé, date, montant, ta proposition). Ajoute chaque réponse à `marchands.md`.
-4. Calcule les totaux avec un outil (un script, une commande, un tableur) si tu en as un, pas de tête. Vérifie : total des dépenses classées = total des débits du relevé (hors virements écartés). Si ce n'est pas égal, dis-le et montre l'écart ; n'écris pas le bilan avant.
+   Pose toutes les questions en un seul message (libellé, date, montant, ta proposition), en demandant pour chacune « toujours, ou cette fois seulement ? ». N'ajoute à `marchands.md` que les réponses « toujours ».
+   N'apprends jamais d'intermédiaire de paiement ni de paiement à une personne (PayPal, TWINT à un particulier, SumUp, `SQ *`, Interac, virement à un nom) : le même libellé peut cacher des achats différents.
+4. Calcule les totaux avec un outil (un script, une commande, un tableur) si tu en as un, pas de tête. Vérifie : total des débits du relevé − virements écartés = total des dépenses classées. Si ce n'est pas égal, dis-le et montre l'écart ; n'écris pas le bilan avant.
 5. Écris `Bilans/AAAA-MM.md` au format ci-dessous. Si le bilan du mois existe (deuxième compte, deuxième relevé), complète-le.
 6. Déplace le relevé dans `Traites/AAAA-MM-banque.csv`.
 7. Réponds en trois lignes : total dépensé, les deux plus gros écarts à l'objectif, les questions restantes.
@@ -31,12 +32,16 @@ Le bilan de chaque mois, fait à partir du relevé exporté de la banque. Pas d'
 # Bilan AAAA-MM
 
 | Catégorie | Réel | Objectif | Écart |
-(une ligne par catégorie, montants à deux décimales, dans la monnaie de Profil.md)
+(une ligne par catégorie, montants à deux décimales suivis de la monnaie de Profil.md)
 
-Entrées : … · Dépenses : … · Épargne du mois : … (objectif : …)
-Vérification : total du relevé … = total classé …
+Entrées : … · Dépenses : … · Reste du mois (entrées − dépenses) : … dont virés vers l'épargne : … (objectif d'épargne : …)
+Vérification : débits du relevé … − virements écartés … = dépenses classées …
 Questions : … (ou « aucune »)
 ```
+
+## Une dépense dite en passant
+
+« J'ai dépensé 45 francs à la Migros » : réponds qu'elle sera comptée avec le relevé du mois. N'écris rien : le relevé fait foi, et on éviterait de la compter deux fois.
 
 ## Répondre à une question
 

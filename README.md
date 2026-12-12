@@ -28,8 +28,9 @@ Suivez **`INSTALLATION.md`**, étape par étape. En résumé :
 ### Vous connaissez déjà les agents
 
 1. **Use this template** → dépôt **privé**.
-2. Ouvrez-le dans Claude Code (web, appli ou terminal) et dites « On commence, mode rapide » : un seul message à remplir, puis l'agent configure.
-3. Autre agent (Codex, Cursor…) : les règles sont dans `AGENTS.md`, que la plupart lisent d'eux-mêmes. `CLAUDE.md` ne fait qu'y renvoyer. Les skills de `.claude/skills/` sont des procédures en texte : dites à l'agent de les suivre. Ce cas n'a pas encore été testé.
+2. Ouvrez-le dans Claude Code : sur claude.ai/code, ou en local (`git clone` puis `claude` dans le dossier). Dites « On commence, mode rapide » : un seul message à remplir (ville, domaines, catégories, heure du brief, connecteurs, vidéos), puis l'agent configure et enregistre en un commit.
+3. L'agent travaille sur `main` uniquement et pousse après chaque modification (règle de `AGENTS.md`). En local, autorisez `git` pour ne pas valider chaque commit.
+4. Autre agent (Codex, Cursor…) : les règles sont dans `AGENTS.md`, que la plupart lisent d'eux-mêmes. `CLAUDE.md` ne fait qu'y renvoyer. Les skills de `.claude/skills/` sont des procédures en texte : dites à l'agent de les suivre. Ce cas n'a pas encore été testé.
 
 Le fonctionnement complet (les couches, chaque dossier, le cloud, changer d'agent) est dans `ARCHITECTURE.md`.
 
@@ -38,14 +39,18 @@ Le fonctionnement complet (les couches, chaque dossier, le cloud, changer d'agen
 - « Déjeuner avec Léa Fontaine jeudi à 12 h 30, on s'est rencontrés au salon. » → agenda, fiche contact, journal
 - « Voici mes transactions du mois. » (avec le relevé CSV de votre banque) → bilan du mois
 - « Développé couché, 60 kilos, 8-8-7. » → suivi sport
-- « Ajoute cette vidéo à mon wiki : <lien> » → résumé rangé dans le wiki
+- « Ajoute cette vidéo à mon wiki : <lien> » → résumé rangé dans le wiki (avec Supadata, ou en collant le texte de la vidéo)
 - « Qu'est-ce que j'ai cette semaine ? » → rendez-vous et tâches
 - « Cette nuit j'ai rêvé que… » → journal de rêves
 - « Mon brief. » → le brief du jour
 
 **À la voix :** sur le téléphone, appuyez sur le micro du clavier et parlez ; le texte s'écrit, vous relisez, vous envoyez.
 
-**Le brief chaque matin :** une tâche planifiée dans Claude Code envoie chaque jour « Lance le skill brief-du-matin et donne-moi le brief. » L'agent vous montre comment la créer pendant le premier démarrage.
+**Le brief chaque matin (recommandé) :** une tâche planifiée ouvre chaque jour une conversation avec « Prépare mon brief du matin. » L'agent vous propose de la créer pendant le premier démarrage.
+
+**Agenda et e-mails (facultatif) :** branchez-les sur claude.ai/customize/connectors. L'agent lit, mais n'envoie, n'accepte et ne crée rien sans votre confirmation.
+
+**Vidéos YouTube :** YouTube bloque souvent les assistants qui tournent dans le cloud. Pour résumer une vidéo à partir de son lien, branchez Supadata (`INSTALLATION.md`, étape 9). Sinon, collez le texte de la vidéo.
 
 ## Si ça se passe mal
 
@@ -56,20 +61,20 @@ Le fonctionnement complet (les couches, chaque dossier, le cloud, changer d'agen
 
 ## Bon à savoir
 
-- Vos relevés et vos notes sont stockés dans votre dépôt GitHub privé. N'y mettez ni mot de passe ni numéro de carte complet.
+- Vos relevés et vos notes sont stockés dans votre dépôt GitHub privé, avec tout leur historique : un fichier supprimé reste dans l'historique. N'y mettez ni mot de passe ni numéro de carte complet.
 - L'agent n'envoie rien vers l'extérieur (message, invitation) sans votre confirmation. C'est écrit dans `AGENTS.md`.
 - Il ne donne pas de conseil fiscal ni de placement.
 
 ## L'adapter
 
-- Un nouveau domaine (lectures, voyages…) : un dossier avec son `CONTEXT.md`, et une ligne dans la table de `AGENTS.md`. Ou dites : « Crée un domaine Lectures pour noter les livres que je lis. »
+- Un nouveau domaine (lectures, voyages…) : un dossier avec son `CONTEXT.md`, une ligne dans les deux tables de `AGENTS.md`, et son nom dans `Profil.md`. Ou dites : « Crée un domaine Lectures pour noter les livres que je lis. »
 - Gardez chaque `CONTEXT.md` court : ce sont les consignes que l'agent relit à chaque fois.
 
 ## Structure
 
 ```
 AGENTS.md            la carte : où va chaque demande, règles, nommage
-CLAUDE.md            renvoie à AGENTS.md (pour Claude Code)
+CLAUDE.md            charge AGENTS.md et Profil.md (pour Claude Code)
 Profil.md            qui vous êtes, votre ville et fuseau, vos préférences
 INSTALLATION.md      l'installation pas à pas, pour débuter
 ARCHITECTURE.md      comment le système est construit
@@ -83,7 +88,7 @@ Objectifs/           objectifs.md, todo.md
 Wiki/                sources/, pages/, index.md, ajouts.md
 ```
 
-Les données incluses sont des exemples fictifs ; le premier démarrage les supprime.
+Ce README et `ARCHITECTURE.md` décrivent le gabarit complet, même si vous retirez des domaines. Les données incluses sont des exemples fictifs ; le premier démarrage les supprime.
 
 ## Crédit
 

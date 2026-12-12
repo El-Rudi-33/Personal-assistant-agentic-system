@@ -1,81 +1,111 @@
 ---
 name: premier-demarrage
-description: Configurer l'agent personnel à la première utilisation (profil, domaines, budget, brief du matin), au niveau débutant ou habitué. Utiliser quand Profil.md contient encore « [à remplir] », ou quand on dit « on commence », « configure mon agent ».
+description: Configurer l'agent personnel à la première utilisation (profil, domaines, budget, brief du matin, connecteurs, vidéos YouTube), au niveau débutant ou habitué. Utiliser quand Profil.md contient encore « [à remplir] », quand on dit « on commence », « configure mon agent », ou plus tard « branche mon agenda », « active les vidéos ».
 ---
 
 # Premier démarrage
 
-But : à la fin, `Profil.md` est rempli, les exemples sont supprimés, les domaines inutiles sont retirés, la personne a fait sa première commande et sait comment recevoir son brief.
+But : à la fin, `Profil.md` est rempli, les exemples sont supprimés, les domaines inutiles sont retirés, la personne a fait sa première commande, et on lui a recommandé le brief du matin, les connecteurs et les vidéos YouTube.
 
-## 0. Choisir le niveau
+Plus tard, « branche mon agenda » ou « active les vidéos » : fais seulement l'étape 5 ou 6.
+
+## 0. Vérifier la branche et l'accès à GitHub (sans rien dire si tout va bien)
+
+1. `git checkout main`, puis `git pull --rebase`. Tu travailles sur `main` et nulle part ailleurs (règle de `AGENTS.md`).
+2. Vérifie que tu peux pousser : `git push --dry-run origin main`.
+3. Si c'est refusé : arrête-toi et explique simplement que Claude n'a pas encore le droit d'écrire dans l'espace GitHub. Renvoie à l'étape 4 de `INSTALLATION.md`, puis demande de rouvrir une conversation. Ne configure rien tant que l'enregistrement ne marche pas : tout serait perdu.
+
+## 1. Choisir le niveau
 
 Salue en une phrase, puis pose une seule question :
 
 > « Avant de commencer : avez-vous déjà utilisé un agent comme Claude Code, Codex ou Cursor ? Répondez *non* pour une configuration guidée pas à pas, ou *oui* pour la version rapide. »
 
 Si la personne dit déjà « mode rapide » ou « mode guidé », ne pose pas la question.
-Note la réponse dans `Profil.md` (« Niveau avec les agents ») : elle règle le niveau d'explication pour toutes les conversations suivantes.
 
-## 0 bis. Vérifier l'accès à GitHub (les deux niveaux)
+## 2. Niveau guidé (débutant)
 
-Avant les questions, vérifie que tu peux enregistrer dans le dépôt : `git pull --rebase`, puis `git push` (`git push --dry-run` si rien n'est à envoyer). Ne dis rien à la personne si ça marche.
-Si c'est refusé, arrête-toi et explique simplement : Claude n'a pas encore le droit d'écrire dans ce dépôt. Renvoie à l'étape 4 de `INSTALLATION.md` (relier GitHub sur claude.ai/connect-github, puis installer l'application Claude sur GitHub pour ce dépôt seulement), puis demande de rouvrir une conversation. Ne configure rien tant que l'enregistrement ne marche pas : tout serait perdu.
+Règles de ton :
+- une seule question par message ; des phrases courtes ;
+- propose toujours une réponse par défaut, qu'on accepte d'un « oui » ;
+- n'emploie pas ces mots : dépôt, skill, commit, push, branche, cloud, markdown, fuseau. Dis à la place : « votre espace GitHub », « la procédure du brief », « enregistrer », « l'heure de chez vous ». Si un mot technique est inévitable, explique-le dans la même phrase ;
+- ne donne aucune durée (« en 1 minute ») : tu ne l'as pas mesurée.
 
-## 1. Niveau guidé (débutant)
-
-Règles de ton : une seule question par message ; des mots simples ; chaque mot technique expliqué en une phrase la première fois (dossier, fichier, enregistrer) ; propose toujours une réponse par défaut, que la personne peut accepter d'un « oui ».
-
-1. **Le principe, en trois phrases :** « Je suis un agent. Je range ce que vous me dites dans des dossiers, comme des classeurs. Tout est enregistré dans votre espace GitHub privé, que vous seul voyez. »
+1. **Le principe, en trois phrases :** « Je suis un assistant qui agit pour vous. Je range ce que vous me dites dans des dossiers, comme des classeurs. Tout est enregistré dans votre espace GitHub privé, que vous seul voyez. »
 2. **Prénom.**
-3. **Ville.** Déduis-en le fuseau horaire, la langue et la monnaie, et fais-les confirmer en une fois (« Genève : heure de Zurich, français, francs suisses. C'est bien ça ? »).
-4. **Domaines.** Montre la liste, une ligne par domaine, avec un exemple de phrase pour chacun (Agenda, Contacts, Journal, Budget, Sport, Objectifs, Wiki). Par défaut : tous. Demande lesquels retirer.
-5. **Budget** (s'il est gardé). Propose ces catégories : Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers. Demande s'il faut en changer. Les plafonds par catégorie peuvent attendre le premier relevé : dis-le.
-6. **Heure du brief du matin.** Par défaut : 7 h 00.
-7. **Écris et range** (étape 3 ci-dessous), puis dis en une phrase ce que tu as fait.
-8. **Première commande ensemble.** Propose de dicter un vrai rendez-vous de la semaine. Range-le, puis montre où il est allé (`Agenda/agenda.md`) et que la personne peut ouvrir ce fichier elle-même.
-9. **La voix.** Explique : sur le téléphone, le micro du clavier transforme la voix en texte ; on parle, on relit, on envoie.
-10. **Le brief du matin** (étape 4 ci-dessous), expliqué clic par clic.
+3. **Ville.** Déduis-en l'heure, la langue et la monnaie, et fais-les confirmer en une fois. Exemple : « Lausanne : heure suisse, français, francs suisses. C'est bien ça ? »
+4. **Domaines.** Montre la liste avec ces exemples, puis demande lesquels retirer (par défaut : aucun) :
+   - Agenda : « Dentiste mardi à 14 h. »
+   - Contacts : « J'ai rencontré Marc Dubois, il travaille à l'EPFL. »
+   - Journal : « Belle journée, balade au bord du lac. » (et les rêves)
+   - Budget : « Voici mon relevé du mois. » (avec le fichier de votre banque)
+   - Sport : « Course à pied, 5 km en 30 minutes. »
+   - Objectifs : « Cette semaine, je veux appeler l'assurance. »
+   - Wiki : « Retiens cet article sur le sommeil. »
+   Si on veut garder un domaine en partie (le journal sans les rêves), garde le dossier et écris la limite dans son `CONTEXT.md`.
+5. **Budget** (s'il est gardé). Propose ces catégories : Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers. Demande s'il faut en changer. Les plafonds peuvent attendre le premier relevé : dis-le.
+6. **Une préférence ?** « Une préférence pour mes réponses ? Par exemple : très courtes, me tutoyer. » Par défaut : aucune. N'écris que ce qui est dit.
+7. **Écris et enregistre** (étape 3), puis dis en une phrase ce que tu as fait.
+8. **Première commande ensemble.** Propose de dicter un vrai rendez-vous. Range-le, puis montre où il est allé : sur github.com, dans votre espace, dossier `Agenda`, fichier `agenda.md`.
+9. **La voix.** « Sur le téléphone, touchez le micro du clavier, parlez, relisez, envoyez. »
+10. **Le brief du matin** (étape 4), **les connecteurs** (étape 5), **les vidéos** (étape 6) : une question à la fois, chacune facultative.
 11. **Si ça se passe mal**, trois phrases à retenir : « Montre-moi ce que tu as changé. » « Annule ta dernière modification. » « Relis les règles du dossier et recommence. »
-12. **Récapitulatif** (étape 5).
+12. **Récapitulatif** (étape 7).
 
-## 2. Niveau rapide (habitué)
+## 2 bis. Niveau rapide (habitué)
 
-Envoie un seul message, avec les réponses par défaut entre parenthèses, à corriger en une fois :
+Demande d'abord la ville seule, puis envoie un seul message, les valeurs par défaut déduites de la ville entre parenthèses :
 
 ```
 Prénom :
-Ville et fuseau : (Europe/Zurich)
-Langue / monnaie : (français / CHF)
+Fuseau / langue / monnaie : (déduits de la ville, ex. America/Montreal / français / CAD)
 Domaines à retirer : (aucun) — Agenda, Contacts, Journal, Budget, Sport, Objectifs, Wiki
 Catégories de budget : (Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers)
 Heure du brief : (07:00)
-Préférences : (réponses courtes)
+Préférences : (aucune)
+Connecteurs à brancher : (aucun) — Google Agenda, Gmail…
+Vidéos YouTube (clé Supadata) : (plus tard)
 ```
 
-Puis : étape 3, étape 4, étape 5. Ajoute au récapitulatif, en quelques lignes :
-- l'architecture : `AGENTS.md` route chaque demande vers un dossier, chaque dossier a son `CONTEXT.md`, les procédures communes sont dans `.claude/skills/` ; détail dans `ARCHITECTURE.md` ;
-- ajouter un domaine : un dossier, son `CONTEXT.md`, une ligne dans la table de `AGENTS.md` ;
-- les connecteurs (agenda, messagerie) se branchent dans l'appli ; la règle « aucune action sortante sans confirmation » est déjà dans `AGENTS.md` ;
-- les dossiers marchent avec un autre agent : il suffit qu'il lise `AGENTS.md`.
+Puis : étape 3, et les étapes 4, 5 et 6 en une ligne chacune. Ajoute au récapitulatif, en quatre lignes au plus :
+- `AGENTS.md` route chaque demande vers un dossier et son `CONTEXT.md` ; les procédures communes sont dans `.claude/skills/<nom>/SKILL.md` ; détail dans `ARCHITECTURE.md` ;
+- ajouter un domaine : un dossier, son `CONTEXT.md`, une ligne dans les deux tables de `AGENTS.md` et dans `Profil.md` ;
+- une seule branche, `main`, commit et push après chaque modification ;
+- un autre agent marche s'il lit `AGENTS.md` et suit les chemins des skills.
 
-## 3. Écrire et ranger (les deux niveaux)
+## 3. Écrire et enregistrer (les deux niveaux)
 
 1. Remplis `Profil.md` ; plus aucun `[à remplir]`.
 2. Si le budget est gardé, écris les catégories choisies dans `Budget/categories.md`.
 3. Supprime tous les fichiers et lignes marqués « exemple ». Garde les fichiers `_modele.md` et les fichiers vides (`.gitkeep`).
-4. Pour chaque domaine retiré : supprime son dossier, sa ligne dans les deux tables de `AGENTS.md`, et sa mention dans `.claude/skills/brief-du-matin/SKILL.md`.
-5. Enregistre : `git pull --rebase`, commit « Premier démarrage », push.
+4. Pour chaque domaine retiré : supprime son dossier, sa ligne dans les deux tables de `AGENTS.md`, et sa mention dans `.claude/skills/brief-du-matin/SKILL.md`. Ne modifie ni `README.md` ni `ARCHITECTURE.md` : ils décrivent le gabarit complet.
+5. Enregistre en un seul commit « Premier démarrage » : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`.
 
-## 4. Le brief du matin (les deux niveaux)
+## 4. Le brief du matin (recommandé)
 
-Le brief arrive par une tâche planifiée : chaque jour à l'heure choisie, l'appli Claude ouvre une conversation sur ce dépôt avec ce message :
+Recommande-le : « Je vous conseille de recevoir un brief chaque matin : vos rendez-vous, vos tâches et vos objectifs, dans l'appli Claude. »
+Il arrive par une tâche planifiée : chaque jour à l'heure de `Profil.md`, une conversation s'ouvre sur cet espace avec le message « Prépare mon brief du matin. »
 
-> « Lance le skill brief-du-matin et donne-moi le brief. »
+- Si tu as un outil pour créer une tâche planifiée : propose de la créer, et ne le fais qu'après un « oui » de la personne elle-même. Puis dis qu'elle est créée seulement si l'outil l'a confirmé.
+- Sinon : renvoie à l'étape 7 de `INSTALLATION.md`. N'invente pas de noms de menus.
 
-Si tu as un outil pour créer une tâche planifiée, propose de la créer toi-même, et ne le fais qu'après un « oui ». Sinon, explique où la créer dans l'appli Claude Code (tâches planifiées, sur ce dépôt, chaque jour, à l'heure de `Profil.md`), et donne le message à copier.
-N'affirme pas qu'elle est créée tant que tu ne l'as pas vue créée.
+## 5. Les connecteurs (facultatif)
 
-## 5. Récapitulatif (les deux niveaux)
+Propose : « Je peux aussi lire votre agenda Google ou vos e-mails, si vous les branchez. C'est facultatif. »
+- Si oui : ça se fait sur claude.ai/customize/connectors (le menu des connecteurs de Claude) ; ensuite, ouvrir une nouvelle conversation, car les connecteurs sont lus au démarrage. Renvoie à l'étape 8 de `INSTALLATION.md`.
+- Rappelle la règle, déjà écrite dans `AGENTS.md` : je lis, mais je n'envoie, n'accepte et ne crée rien sans votre confirmation.
+- Note dans `Profil.md` (Connecteurs) ce qui est branché ou prévu.
+- Si un connecteur est déjà branché, vérifie avec la personne que c'est bien son compte avant de t'en servir.
 
-Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les domaines gardés. Par exemple :
-« Déjeuner avec Léa jeudi à 12 h 30. » · « Développé couché, 60 kilos, 8-8-7. » · « Qu'est-ce que j'ai cette semaine ? »
+## 6. Les vidéos YouTube (facultatif)
+
+Explique : « YouTube bloque souvent les assistants comme moi. Pour résumer une vidéo à partir de son lien, il faut un service qui récupère le texte de la vidéo : Supadata. Il faut créer un compte sur supadata.ai et y prendre une clé. Sans ça, vous pourrez toujours me coller le texte de la vidéo. »
+- Si la personne veut le faire : renvoie à l'étape 9 de `INSTALLATION.md`. Une fois la clé obtenue :
+  - si tu as un outil pour demander une clé d'API (un formulaire sécurisé), utilise-le pour l'hôte `api.supadata.ai`, en-tête `x-api-key` ;
+  - sinon, explique où l'enregistrer : réglages de l'environnement de Claude Code, section des secrets réseau (Network secrets), hôte `api.supadata.ai`, en-tête `x-api-key`.
+- Ne demande jamais de coller la clé dans la conversation.
+- Note dans `Profil.md` (Vidéos YouTube) : « actif », « plus tard » ou « non ».
+
+## 7. Récapitulatif (les deux niveaux)
+
+Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les exemples de l'étape 2.4 pour les domaines gardés.
