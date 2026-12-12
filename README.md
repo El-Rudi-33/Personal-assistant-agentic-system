@@ -17,7 +17,7 @@ Et vous pouvez ouvrir n'importe quel dossier pour voir exactement ce qu'il sait.
 
 ### Vous n'avez jamais utilisé d'agent
 
-Suivez **`INSTALLATION.md`**, étape par étape. En résumé :
+Suivez **`INSTALLATION.md`**, étape par étape. Il commence par la liste de ce que vous seul pouvez faire. En résumé :
 
 1. **Créez un compte GitHub** (gratuit).
 2. **Copiez ce gabarit dans un dépôt privé** (`mon-agent`) avec le bouton **Use this template**.
@@ -67,7 +67,7 @@ Le fonctionnement complet (les couches, chaque dossier, le cloud, changer d'agen
 
 ## L'adapter
 
-- Un nouveau domaine (lectures, voyages…) : un dossier avec son `CONTEXT.md`, une ligne dans les deux tables de `AGENTS.md`, et son nom dans `Profil.md`. Ou dites : « Crée un domaine Lectures pour noter les livres que je lis. »
+- Une nouvelle fonction (tri des e-mails, lectures, voyages…) : dites-le à l'agent, par exemple « Je voudrais un tri de mes e-mails chaque matin. » Il suit la procédure `nouvelle-fonction` : il vous pose quelques questions, vous montre un plan, attend votre feu vert, construit, essaie avec vous, puis enregistre le tout en une fois. Il ne change pas la structure sans ce chemin.
 - Gardez chaque `CONTEXT.md` court : ce sont les consignes que l'agent relit à chaque fois.
 
 ## Structure
@@ -78,7 +78,7 @@ CLAUDE.md            charge AGENTS.md et Profil.md (pour Claude Code)
 Profil.md            qui vous êtes, votre ville et fuseau, vos préférences
 INSTALLATION.md      l'installation pas à pas, pour débuter
 ARCHITECTURE.md      comment le système est construit
-.claude/skills/      premier-demarrage, brief-du-matin, ingerer-source
+.claude/skills/      premier-demarrage, brief-du-matin, ingerer-source, nouvelle-fonction
 Agenda/              agenda.md
 Contacts/            une fiche par personne
 Journal/             quotidien/, reves/

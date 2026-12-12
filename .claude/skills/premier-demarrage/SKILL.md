@@ -13,6 +13,7 @@ Plus tard, « branche mon agenda » ou « active les vidéos » : fais seulement
 
 1. `git checkout main`, puis `git pull --rebase`. Tu travailles sur `main` et nulle part ailleurs (règle de `AGENTS.md`).
 2. Vérifie que tu peux pousser : `git push --dry-run origin main`.
+   Si l'outil t'a assigné une autre branche (par exemple `claude/...`), passe sur `main` quand même : la règle de `AGENTS.md` prime. Dis-le en une phrase seulement si ça bloque.
 3. Si c'est refusé : arrête-toi et explique simplement que Claude n'a pas encore le droit d'écrire dans l'espace GitHub. Renvoie à l'étape 4 de `INSTALLATION.md`, puis demande de rouvrir une conversation. Ne configure rien tant que l'enregistrement ne marche pas : tout serait perdu.
 
 ## 1. Choisir le niveau
@@ -21,15 +22,17 @@ Salue en une phrase, puis pose une seule question :
 
 > « Avant de commencer : avez-vous déjà utilisé un agent comme Claude Code, Codex ou Cursor ? Répondez *non* pour une configuration guidée pas à pas, ou *oui* pour la version rapide. »
 
-Si la personne dit déjà « mode rapide » ou « mode guidé », ne pose pas la question.
+Si la personne dit déjà « mode rapide » ou « mode guidé », ne pose pas la question. Ne dis pas « l'accès est vérifié » : commence directement.
 
 ## 2. Niveau guidé (débutant)
 
 Règles de ton :
 - une seule question par message ; des phrases courtes ;
 - propose toujours une réponse par défaut, qu'on accepte d'un « oui » ;
-- n'emploie pas ces mots : dépôt, skill, commit, push, branche, cloud, markdown, fuseau. Dis à la place : « votre espace GitHub », « la procédure du brief », « enregistrer », « l'heure de chez vous ». Si un mot technique est inévitable, explique-le dans la même phrase ;
-- ne donne aucune durée (« en 1 minute ») : tu ne l'as pas mesurée.
+- n'emploie pas ces mots : dépôt, skill, commit, push, branche, cloud, markdown, fuseau, environnement, API. Dis à la place : « votre espace GitHub », « la procédure du brief », « enregistrer », « l'heure de chez vous ». Si un mot technique est inévitable, explique-le dans la même phrase ;
+- ne donne aucune durée (« en 1 minute ») : tu ne l'as pas mesurée ;
+- ne cite aucun nom d'écran ou de bouton qui n'est pas écrit dans `INSTALLATION.md` ;
+- adapte les exemples (noms, lieux, monnaie) à la ville de la personne.
 
 1. **Le principe, en trois phrases :** « Je suis un assistant qui agit pour vous. Je range ce que vous me dites dans des dossiers, comme des classeurs. Tout est enregistré dans votre espace GitHub privé, que vous seul voyez. »
 2. **Prénom.**
@@ -42,19 +45,19 @@ Règles de ton :
    - Sport : « Course à pied, 5 km en 30 minutes. »
    - Objectifs : « Cette semaine, je veux appeler l'assurance. »
    - Wiki : « Retiens cet article sur le sommeil. »
-   Si on veut garder un domaine en partie (le journal sans les rêves), garde le dossier et écris la limite dans son `CONTEXT.md`.
+   Si on veut garder un domaine en partie (le journal sans les rêves), garde le dossier, écris la limite dans son `CONTEXT.md`, et annote la ligne correspondante de la table de routage de `AGENTS.md`.
 5. **Budget** (s'il est gardé). Propose ces catégories : Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers. Demande s'il faut en changer. Les plafonds peuvent attendre le premier relevé : dis-le.
 6. **Une préférence ?** « Une préférence pour mes réponses ? Par exemple : très courtes, me tutoyer. » Par défaut : aucune. N'écris que ce qui est dit.
-7. **Écris et enregistre** (étape 3), puis dis en une phrase ce que tu as fait.
-8. **Première commande ensemble.** Propose de dicter un vrai rendez-vous. Range-le, puis montre où il est allé : sur github.com, dans votre espace, dossier `Agenda`, fichier `agenda.md`.
-9. **La voix.** « Sur le téléphone, touchez le micro du clavier, parlez, relisez, envoyez. »
-10. **Le brief du matin** (étape 4), **les connecteurs** (étape 5), **les vidéos** (étape 6) : une question à la fois, chacune facultative.
+7. **Le brief du matin** (étape 4), **les connecteurs** (étape 5), **les vidéos** (étape 6) : une question à la fois, chacune facultative.
+8. **Écris et enregistre** (étape 3), puis dis en une phrase ce que tu as fait.
+9. **Première commande ensemble.** Propose de dicter un vrai rendez-vous. Range-le, puis montre où il est allé : sur github.com, dans votre espace, dossier `Agenda`, fichier `agenda.md`.
+10. **La voix.** « Sur le téléphone, touchez le micro du clavier, parlez, relisez, envoyez. »
 11. **Si ça se passe mal**, trois phrases à retenir : « Montre-moi ce que tu as changé. » « Annule ta dernière modification. » « Relis les règles du dossier et recommence. »
 12. **Récapitulatif** (étape 7).
 
 ## 2 bis. Niveau rapide (habitué)
 
-Demande d'abord la ville seule, puis envoie un seul message, les valeurs par défaut déduites de la ville entre parenthèses :
+Si la ville n'est pas déjà dans le premier message, demande-la seule ; puis envoie un seul message, les valeurs par défaut déduites de la ville entre parenthèses :
 
 ```
 Prénom :
@@ -67,9 +70,9 @@ Connecteurs à brancher : (aucun) — Google Agenda, Gmail…
 Vidéos YouTube (clé Supadata) : (plus tard)
 ```
 
-Puis : étape 3, et les étapes 4, 5 et 6 en une ligne chacune. Ajoute au récapitulatif, en quatre lignes au plus :
+Puis les étapes 4, 5 et 6 en une ligne chacune, puis l'étape 3. Le récapitulatif tient en 6 lignes au plus, dont :
 - `AGENTS.md` route chaque demande vers un dossier et son `CONTEXT.md` ; les procédures communes sont dans `.claude/skills/<nom>/SKILL.md` ; détail dans `ARCHITECTURE.md` ;
-- ajouter un domaine : un dossier, son `CONTEXT.md`, une ligne dans les deux tables de `AGENTS.md` et dans `Profil.md` ;
+- nouvelle fonction : la demander à l'agent, qui suit `.claude/skills/nouvelle-fonction/SKILL.md` (plan validé avant de construire) ;
 - une seule branche, `main`, commit et push après chaque modification ;
 - un autre agent marche s'il lit `AGENTS.md` et suit les chemins des skills.
 
@@ -79,7 +82,7 @@ Puis : étape 3, et les étapes 4, 5 et 6 en une ligne chacune. Ajoute au récap
 2. Si le budget est gardé, écris les catégories choisies dans `Budget/categories.md`.
 3. Supprime tous les fichiers et lignes marqués « exemple ». Garde les fichiers `_modele.md` et les fichiers vides (`.gitkeep`).
 4. Pour chaque domaine retiré : supprime son dossier, sa ligne dans les deux tables de `AGENTS.md`, et sa mention dans `.claude/skills/brief-du-matin/SKILL.md`. Ne modifie ni `README.md` ni `ARCHITECTURE.md` : ils décrivent le gabarit complet.
-5. Enregistre en un seul commit « Premier démarrage » : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`.
+5. Enregistre en un seul commit « Premier démarrage », après les étapes 4 à 6 : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`.
 
 ## 4. Le brief du matin (recommandé)
 
@@ -99,13 +102,14 @@ Propose : « Je peux aussi lire votre agenda Google ou vos e-mails, si vous les 
 
 ## 6. Les vidéos YouTube (facultatif)
 
-Explique : « YouTube bloque souvent les assistants comme moi. Pour résumer une vidéo à partir de son lien, il faut un service qui récupère le texte de la vidéo : Supadata. Il faut créer un compte sur supadata.ai et y prendre une clé. Sans ça, vous pourrez toujours me coller le texte de la vidéo. »
-- Si la personne veut le faire : renvoie à l'étape 9 de `INSTALLATION.md`. Une fois la clé obtenue :
-  - si tu as un outil pour demander une clé d'API (un formulaire sécurisé), utilise-le pour l'hôte `api.supadata.ai`, en-tête `x-api-key` ;
-  - sinon, explique où l'enregistrer : réglages de l'environnement de Claude Code, section des secrets réseau (Network secrets), hôte `api.supadata.ai`, en-tête `x-api-key`.
+Explique : « YouTube bloque souvent les assistants comme moi. Pour résumer une vidéo à partir de son lien, il faut un service qui récupère le texte de la vidéo : Supadata. Il faut créer un compte sur supadata.ai et y prendre une clé, une sorte de mot de passe pour ce service. Sans ça, vous pourrez toujours me coller le texte de la vidéo. »
+- Si la personne veut le faire : renvoie à l'étape 9 de `INSTALLATION.md`, qui donne la fiche à recopier. Une fois la clé obtenue :
+  - si tu as un outil pour demander une clé par un formulaire sécurisé, utilise-le pour l'adresse `api.supadata.ai`, nom `x-api-key` ;
+  - sinon, renvoie à l'étape 9.4 de `INSTALLATION.md`, sans ajouter de nom d'écran.
+  - Ensuite, il faut ouvrir une nouvelle conversation pour que la clé soit prise en compte : dis-le.
 - Ne demande jamais de coller la clé dans la conversation.
-- Note dans `Profil.md` (Vidéos YouTube) : « actif », « plus tard » ou « non ».
+- Note dans `Profil.md` (Vidéos YouTube) : « plus tard » ou « non » ; « clé à vérifier » tant qu'aucune vidéo n'a été lue, puis « actif » après le premier résumé réussi.
 
 ## 7. Récapitulatif (les deux niveaux)
 
-Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les exemples de l'étape 2.4 pour les domaines gardés.
+Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les exemples de l'étape 2.4 (adaptés à la ville) pour les domaines gardés. Ajoute une ligne : « Pour ajouter une fonction plus tard (tri des e-mails, lectures…), dites-le-moi : on la construira ensemble. »

@@ -154,6 +154,7 @@ Sans clé, l'agent demande de coller le texte de la vidéo. Mise en place : `INS
 | `skills/premier-demarrage/SKILL.md` | la configuration de départ, en mode guidé (débutant) ou rapide (habitué) : profil, domaines, budget, brief, première commande |
 | `skills/brief-du-matin/SKILL.md` | lit l'agenda, les objectifs, la to-do, le journal d'hier, le dernier bilan, le wiki récent, et écrit un brief court |
 | `skills/ingerer-source/SKILL.md` | récupère une source (page, texte, vidéo YouTube via Supadata), la résume, met à jour les pages du wiki |
+| `skills/nouvelle-fonction/SKILL.md` | ajoute ou modifie une fonction avec la personne : besoin, choix de la forme (domaine, procédure, règle), plan validé, construction, essai, un seul commit |
 
 ## Où vivent les données
 
@@ -191,6 +192,7 @@ Rien dans les dossiers n'est propre à Claude. Ce sont des fichiers texte avec d
 | `CLAUDE.md` | oui | inutile : il ne fait que charger `AGENTS.md` et `Profil.md` ; dites à l'autre agent de lire ces deux fichiers |
 | `.claude/skills/` | déclenchement automatique propre à Claude Code | ce sont des procédures en texte : « suis `.claude/skills/brief-du-matin/SKILL.md` » |
 | tâche planifiée, voix, connecteurs | fonctions de l'appli | à refaire avec les outils de l'autre agent |
+| clé Supadata | injectée par l'environnement Claude Code | mettez la clé dans la variable `SUPADATA_API_KEY` ; le skill l'utilise si elle existe |
 
 Gardez la structure des dossiers et les fichiers : ils sont le système. L'agent est l'outil qui les lit.
 Ce passage n'a pas été testé avec un autre agent que Claude Code.
@@ -202,7 +204,7 @@ Ce passage n'a pas été testé avec un autre agent que Claude Code.
 3. Ajoutez une ligne dans les deux tables de `AGENTS.md` (« Où vivent les choses » et « Route selon la demande »), et le nom du domaine dans `Profil.md`.
 4. Si le brief du matin doit en parler, ajoutez le fichier à lire dans `.claude/skills/brief-du-matin/SKILL.md`.
 
-Ou demandez-le à l'agent : « Crée un domaine Lectures pour noter les livres que je lis. »
+Ou demandez-le à l'agent : « Je voudrais suivre mes lectures. » Il suit `.claude/skills/nouvelle-fonction/SKILL.md` : il pose les questions utiles, choisit la forme la plus simple (un domaine, une procédure, ou une règle dans un domaine existant), montre le plan, attend votre feu vert, construit, essaie avec vous, et enregistre en un seul commit. Il ne modifie jamais la structure en passant : c'est ce qui garde le système lisible.
 
 ## Les principes
 

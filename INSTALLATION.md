@@ -4,6 +4,23 @@ Pour quelqu'un qui n'a jamais utilisé GitHub ni Claude Code. Faites les étapes
 Les écrans de GitHub sont en anglais : à chaque bouton, on vous donne son nom exact et ce qu'il veut dire.
 Le plus simple est de les faire sur un ordinateur. Ensuite, tout marche aussi depuis le téléphone.
 
+## Ce que vous seul pouvez faire
+
+L'agent fait tout le reste, mais ces actions demandent vos comptes, vos mots de passe ou votre accord :
+
+| Quand | Action | Étape |
+|---|---|---|
+| au début | créer le compte GitHub | 1 |
+| au début | copier le gabarit dans un dépôt **privé** | 2 |
+| au début | prendre l'abonnement Claude | 3 |
+| au début | relier GitHub à Claude et donner accès au dépôt | 4 |
+| au début | ouvrir la première conversation, répondre aux questions | 5 |
+| au démarrage | dire « oui » au brief du matin (l'agent crée la tâche) | 7 |
+| si vous voulez | brancher agenda ou e-mails (connecteurs) | 8 |
+| si vous voulez | créer le compte Supadata et enregistrer la clé | 9 |
+| au quotidien | exporter le relevé de votre banque et le donner à l'agent | — |
+| au quotidien | confirmer chaque action vers l'extérieur (envoi, invitation…) | — |
+
 Bloqué à une étape ? Ouvrez une conversation normale sur claude.ai et écrivez : « Je débute. Je suis l'étape N de ce guide et je bloque ici : … Guide-moi une action à la fois. » Collez l'étape en question.
 
 ## Étape 1 : créer votre compte GitHub
@@ -74,7 +91,7 @@ Chaque matin, une conversation s'ouvre toute seule et vous prépare un résumé 
 
 1. Pendant la première conversation, l'agent vous le propose. Répondez « oui » : il crée la tâche planifiée (une conversation programmée chaque jour à l'heure choisie).
 2. Plus tard, vous pouvez aussi lui dire : « Crée la tâche planifiée de mon brief du matin. »
-3. S'il ne peut pas la créer lui-même, créez-la dans Claude Code, dans la partie des tâches planifiées : sur `mon-agent`, chaque jour, à l'heure de votre brief, avec le message « Prépare mon brief du matin. »
+3. S'il ne peut pas la créer lui-même : en attendant, dites-lui « Mon brief » chaque matin, vous aurez le même résumé.
 
 **C'est bon si :** le lendemain matin, une conversation avec votre brief vous attend dans l'appli Claude.
 
@@ -90,12 +107,22 @@ L'agent peut lire votre agenda Google ou vos e-mails. Il n'envoie, n'accepte et 
 
 ## Étape 9 : résumer des vidéos YouTube (facultatif)
 
-YouTube bloque souvent les assistants comme Claude. Pour résumer une vidéo à partir de son lien, il faut un service qui récupère le texte de la vidéo : Supadata. Sans lui, vous pouvez toujours coller le texte de la vidéo (sur YouTube : « … Plus », puis « Afficher la transcription »).
+YouTube bloque souvent les assistants comme Claude. Pour résumer une vidéo à partir de son lien, il faut un service qui récupère le texte de la vidéo : Supadata. Sans lui, vous pouvez toujours coller le texte de la vidéo (sur YouTube, plus facile sur ordinateur : « … Plus », puis « Afficher la transcription »).
 
 1. Créez un compte sur supadata.ai. Regardez leurs prix sur leur site.
 2. Dans votre espace Supadata, copiez votre clé d'API (une longue suite de caractères, qui sert de mot de passe pour le service).
 3. Dites à l'agent : « Active les vidéos. » S'il peut, il affiche un formulaire sécurisé où coller la clé.
-4. Sinon : dans Claude Code, ouvrez les réglages de l'environnement (le menu de l'environnement en haut de la conversation, puis **Edit**, « modifier »). Dans **Network secrets** (« secrets réseau »), ajoutez : hôte `api.supadata.ai`, en-tête `x-api-key`, valeur : votre clé. Enregistrez, puis ouvrez une nouvelle conversation.
+4. Sinon, enregistrez-la vous-même dans Claude Code. L'« environnement », c'est l'ordinateur en ligne où travaille l'agent ; il a des réglages où l'on range les clés en sécurité :
+   - ouvrez le menu de l'environnement, en haut de la conversation, puis **Edit** (« modifier ») ;
+   - dans **Network secrets** (« secrets réseau »), ajoutez une ligne avec cette fiche :
+
+     | Champ | À recopier |
+     |---|---|
+     | adresse (*host*) | `api.supadata.ai` |
+     | nom (*header*) | `x-api-key` |
+     | valeur | votre clé Supadata |
+
+   - enregistrez, puis ouvrez une nouvelle conversation : la clé n'est lue qu'au démarrage.
 
 Ne collez jamais la clé dans la conversation.
 

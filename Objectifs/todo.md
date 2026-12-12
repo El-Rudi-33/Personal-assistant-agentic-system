@@ -1,3 +1,3 @@
 # À faire
 
-- [ ] Répondre à Léa pour le café de vendredi (exemple)
+- [ ] Répondre à Paul pour le café de vendredi (exemple)

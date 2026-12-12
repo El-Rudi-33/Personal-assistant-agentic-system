@@ -28,15 +28,16 @@ Une même commande peut toucher plusieurs dossiers : traite chaque morceau dans 
 |---|---|---|---|
 | un rendez-vous, une date | `Agenda/` | `Agenda/CONTEXT.md` | — |
 | « qu'est-ce que j'ai cette semaine / demain » | `Agenda/` et `Objectifs/` | `Agenda/CONTEXT.md` | — |
-| une personne (nouvelle rencontre, info sur quelqu'un) | `Contacts/` | `Contacts/CONTEXT.md` | — |
+| une personne nommée (rendez-vous avec quelqu'un, rencontre, info sur quelqu'un) | `Contacts/` | `Contacts/CONTEXT.md` | — |
 | un récit de journée, une humeur, un événement | `Journal/quotidien/` | `Journal/CONTEXT.md` | — |
-| un rêve | `Journal/reves/` | `Journal/CONTEXT.md` | — |
+| un rêve (si les rêves sont gardés : voir `Journal/CONTEXT.md`) | `Journal/reves/` | `Journal/CONTEXT.md` | — |
 | des transactions, un relevé, une dépense, « mon budget » | `Budget/` | `Budget/CONTEXT.md` | — |
 | une séance de sport, une blessure | `Sport/` | `Sport/CONTEXT.md` | — |
 | un objectif, une tâche à faire | `Objectifs/` | `Objectifs/CONTEXT.md` | — |
 | une vidéo, un article, « ajoute à mon wiki », « que sais-je sur X » | `Wiki/` | `Wiki/CONTEXT.md` | `.claude/skills/ingerer-source/SKILL.md` |
 | « mon brief », « résume ma journée » | plusieurs | — | `.claude/skills/brief-du-matin/SKILL.md` |
 | « on commence », « configure mon agent », « branche mon agenda », « active les vidéos » | tout | — | `.claude/skills/premier-demarrage/SKILL.md` |
+| une nouvelle fonction ou un nouveau domaine (« je voudrais un tri de mes e-mails », « suis mes lectures ») | tout | — | `.claude/skills/nouvelle-fonction/SKILL.md` |
 
 Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontrés au salon. »
 → `Agenda/agenda.md` (le rendez-vous), `Contacts/lea-fontaine.md` (la personne), `Journal/quotidien/` (l'événement du jour).
@@ -47,7 +48,9 @@ Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontré
 - Relis les fichiers à chaque demande, même tard dans une conversation : ne réponds jamais de mémoire.
 - N'invente rien : ni info, ni préférence, ni durée (« en 1 minute ») que tu n'as pas mesurée. Une info manque ou est ambiguë (date, nom proche d'un contact existant) : demande avant d'écrire.
 - Dates et heures : celles du fuseau de `Profil.md`, pas celles de la machine (qui peut être réglée sur UTC). Pour connaître la date du jour : `TZ=<fuseau> date`.
-- Réponse après avoir rangé : une ligne par fichier touché, `fichier → ce qui a été écrit`. Pas de récapitulatif ni de liste en plus, sauf si on te le demande ou si tu as une question.
+- Réponse après avoir rangé : une ligne par fichier touché, `fichier → ce qui a été écrit`. Pas de récapitulatif ni de liste en plus, sauf si on te le demande ou si tu as une question. Les préférences de `Profil.md` passent avant les formats des skills.
+- Dans tes réponses, écris les dates en toutes lettres (« jeudi 17 décembre ») ; le format ISO est pour les fichiers.
+- Ne change jamais la structure (dossiers, `AGENTS.md`, `CONTEXT.md`, skills) en passant : pour une nouvelle fonction, suis `.claude/skills/nouvelle-fonction/SKILL.md`.
 - Aucune action vers l'extérieur (envoyer un message, accepter une invitation, créer un événement partagé) sans ma confirmation explicite.
 - Les fichiers marqués « exemple » montrent le format ; `premier-demarrage` les supprime.
 

@@ -8,6 +8,7 @@ Fichier `prenom-nom.md`, à partir du modèle `_modele.md`. Le bas de la fiche e
 
 ## Règles
 
+- Toute personne nommée dans une demande (rendez-vous, rencontre, info) a une fiche : si elle existe, ajoute une ligne à son historique ; sinon, crée-la avec ce qui a été dit, rien d'autre.
 - Avant de créer une fiche, cherche si la personne existe déjà (même nom, nom proche, même entreprise) ; si oui, complète-la.
 - Chaque nouvelle interaction (rendez-vous, message, info) ajoute une ligne datée à l'historique.
 - N'écris que ce qui a été dit. Une date de rencontre non dite ne s'invente pas : écris « rencontre : date inconnue » ou rien.
