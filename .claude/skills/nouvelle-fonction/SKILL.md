@@ -1,6 +1,6 @@
 ---
 name: nouvelle-fonction
-description: Ajouter ou modifier une fonction de l'agent personnel avec la personne, selon la méthode ICM (un dossier et ses règles, une procédure, une ligne dans la carte). Utiliser quand on demande une nouvelle capacité ou un nouveau domaine (« je voudrais un tri de mes e-mails », « suis mes lectures », « prépare mes voyages »), ou qu'on veut changer le fonctionnement d'un domaine existant.
+description: Ajouter ou modifier une fonction de l'agent personnel avec la personne, selon la méthode ICM (un dossier et ses règles, une procédure, une ligne dans la carte). Utiliser quand on demande une nouvelle capacité ou un nouveau domaine (« suis mes lectures », « prépare mes voyages », « note mes plantes »), ou qu'on veut changer le fonctionnement d'un domaine existant.
 ---
 
 # Ajouter une fonction
@@ -9,10 +9,15 @@ Le système tient parce que chaque chose est à sa place : une carte (`AGENTS.md
 
 Parle au niveau de `Profil.md` (débutant : une question à la fois, pas de mots techniques ; habitué : direct).
 
+**Le modèle, c'est ce dépôt.** Avant de construire, regarde comment sont faits les domaines et procédures qui existent déjà, et fais pareil :
+- un domaine simple : `Agenda/CONTEXT.md` ; un domaine avec plusieurs fichiers et des étapes : `Sport/CONTEXT.md`, `Budget/CONTEXT.md` ;
+- une procédure qui lit plusieurs dossiers : `.claude/skills/brief-du-matin/SKILL.md` ; une procédure qui passe par un service extérieur : `.claude/skills/ingerer-source/SKILL.md` ;
+- la carte : les deux tables de `AGENTS.md`.
+
 ## 1. Comprendre le besoin
 
 Une question à la fois, et seulement celles dont la réponse manque :
-1. **Le résultat :** qu'est-ce que vous voulez obtenir, concrètement ? (« chaque matin, la liste des e-mails importants »)
+1. **Le résultat :** qu'est-ce que vous voulez obtenir, concrètement ? (« chaque soir, la liste des livres en cours »)
 2. **Le déclencheur :** vous me le demandez (quelle phrase ?), ou ça doit se faire tout seul, chaque jour ?
 3. **La source :** d'où viennent les informations ? Vous me les dites, un fichier que vous déposez, une page web, ou un service à brancher (e-mails, agenda) ?
 4. **La destination :** où le résultat doit-il aller ? Un fichier à garder, une réponse dans la conversation, le brief du matin ?
@@ -23,7 +28,7 @@ Une question à la fois, et seulement celles dont la réponse manque :
 | Si le besoin… | Alors |
 |---|---|
 | garde des informations d'un nouveau type (lectures, voyages, plantes) | un **domaine** : un dossier `Nom/` et son `CONTEXT.md` |
-| est une suite d'étapes, qui touche plusieurs dossiers ou un service extérieur (tri des e-mails, préparation d'un voyage) | une **procédure** : `.claude/skills/<nom>/SKILL.md` |
+| est une suite d'étapes, qui touche plusieurs dossiers ou un service extérieur (préparation d'un voyage) | une **procédure** : `.claude/skills/<nom>/SKILL.md` |
 | est une variante d'un domaine existant (« note aussi mes blessures ») | une **règle** ajoutée au `CONTEXT.md` de ce domaine, rien d'autre |
 | doit se faire tout seul à heure fixe | une **tâche planifiée** en plus (créée seulement après un « oui » de la personne) |
 | a besoin d'un service extérieur | un **connecteur** (claude.ai/customize/connectors) ou une **clé** (secret de l'environnement) : c'est la personne qui le fait |
@@ -96,11 +101,3 @@ Réponds en trois lignes : ce qui marche maintenant, la phrase pour le déclench
 ## Modifier une fonction existante
 
 Même chemin, plus court : comprendre ce qui doit changer (étape 1), montrer la modification exacte du `CONTEXT.md` ou de la procédure (étape 3), l'appliquer, essayer, un commit « Modification : <nom> ».
-
-## Exemple : le tri des e-mails
-
-- **Besoin :** chaque matin, savoir quels e-mails demandent une réponse.
-- **Forme :** une procédure `.claude/skills/tri-emails/SKILL.md`, et un dossier `Emails/` avec `CONTEXT.md` (les règles de tri : expéditeurs importants, mots qui signalent l'urgence) et `a-traiter.md` (la liste du jour).
-- **À faire par la personne :** brancher sa messagerie (connecteur).
-- **Limites, écrites dans `Emails/CONTEXT.md` :** lecture seule ; aucun envoi, aucune réponse, aucune suppression ; ranger ou étiqueter un e-mail seulement après confirmation.
-- **Déclencheur :** « trie mes e-mails », et une ligne dans le brief du matin si la personne le veut.
