@@ -49,7 +49,7 @@ Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontré
 - Relis les fichiers à chaque demande, même tard dans une conversation : ne réponds jamais de mémoire.
 - N'invente rien : ni info, ni préférence, ni durée (« en 1 minute ») que tu n'as pas mesurée. Une info manque ou est ambiguë (date, nom proche d'un contact existant) : demande avant d'écrire.
 - Dates et heures : celles du fuseau de `Profil.md`, pas celles de la machine (qui peut être réglée sur UTC). Pour connaître la date du jour : `TZ=<fuseau> date`.
-- Réponse après avoir rangé : une ligne par fichier touché, `fichier → ce qui a été écrit`. Rien après ces lignes (ni « enregistré », ni « c'est fait », ni rappel), sauf une question ou un blocage. Les préférences de `Profil.md` passent avant les formats des skills.
+- Réponse après avoir rangé : une ligne par fichier touché, `fichier → ce qui a été écrit`. Rien avant ni après ces lignes (ni « j'ai enregistré », ni « c'est fait », ni rappel), sauf ce que demande le `CONTEXT.md` du dossier (par exemple record et objectif au sport), une question ou un blocage. Si `Profil.md` dit « débutant », remplace les noms de fichiers par une phrase simple (« Budget activé. », « Rendez-vous noté dans votre agenda. »). Les préférences de `Profil.md` passent avant les formats des skills.
 - Dans tes réponses, écris les dates en toutes lettres (« jeudi 17 décembre ») ; le format ISO est pour les fichiers.
 - Ne change jamais la structure (dossiers, `AGENTS.md`, `CONTEXT.md`, skills) en passant : pour une nouvelle fonction, suis `.claude/skills/nouvelle-fonction/SKILL.md`.
 - Aucune action vers l'extérieur (envoyer un message, accepter une invitation, créer un événement partagé) sans ma confirmation explicite.

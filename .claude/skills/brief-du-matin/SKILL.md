@@ -26,4 +26,4 @@ Budget : <une phrase sur le dernier bilan, ou « pas de bilan récent »>
 Appris récemment : <1 ou 2 sujets du wiki>
 ```
 
-N'invente rien : une section sans donnée s'écrit « rien ». Le brief ne modifie aucun fichier.
+N'invente rien : une section sans donnée s'écrit « rien ». Un domaine qui n'est pas « actif » dans `Profil.md` n'a pas de ligne dans le brief. Le brief ne modifie aucun fichier.

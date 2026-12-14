@@ -80,7 +80,7 @@ Puis les étapes 4, 5 et 6 en une ligne chacune, puis l'étape 3. Le récapitula
 
 1. Remplis `Profil.md`, dont l'état de chaque domaine ; plus aucun `[à remplir]`.
 2. Si le budget est actif, écris les catégories choisies dans `Budget/categories.md`.
-3. Supprime tous les fichiers et lignes marqués « exemple ». Garde les fichiers `_modele.md` et les fichiers vides (`.gitkeep`).
+3. Supprime tous les fichiers et lignes marqués « exemple » (la ligne entière, sans laisser de ligne vide). Garde les fichiers `_modele.md` et les fichiers vides (`.gitkeep`).
 4. Ne supprime aucun dossier : un domaine « plus tard » ou « non » garde ses règles, prêtes pour le jour où on l'active. Ne modifie ni `AGENTS.md` ni le brief pour ça : ils lisent l'état dans `Profil.md`. Ne modifie pas non plus `README.md` ni `ARCHITECTURE.md`.
 5. Enregistre en un seul commit « Premier démarrage », après les étapes 4 à 6 : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`.
 
