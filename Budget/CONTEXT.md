@@ -11,6 +11,10 @@ Le bilan de chaque mois, fait à partir du relevé exporté de la banque. Pas d'
 | `Traites/` | les relevés traités : `AAAA-MM-banque.csv` |
 | `Bilans/` | un bilan par mois : `AAAA-MM.md` |
 
+## Rien à installer
+
+Le budget n'a besoin d'aucun programme : tu lis le relevé et tu comptes avec les outils que tu as déjà (une commande ou un petit script dans ta session). Si la personne ne sait pas exporter son relevé : la plupart des banques proposent un export CSV (ou PDF) dans l'historique des transactions de leur site ou de leur appli. Ne donne pas de chemin précis que tu n'as pas vu pour sa banque.
+
 ## Traiter un relevé (« voici mes transactions du mois »)
 
 1. Lis le fichier dans `A_traiter/` (ou celui qu'on vient de te donner). Repère les colonnes date, libellé, montant (débit et crédit, ou un montant signé) et monnaie. Si le format n'est pas clair, montre les trois premières lignes et demande.

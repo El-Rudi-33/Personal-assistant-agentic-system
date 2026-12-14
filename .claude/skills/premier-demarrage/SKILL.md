@@ -5,9 +5,9 @@ description: Configurer l'agent personnel à la première utilisation (profil, d
 
 # Premier démarrage
 
-But : à la fin, `Profil.md` est rempli, les exemples sont supprimés, les domaines inutiles sont retirés, la personne a fait sa première commande, et on lui a recommandé le brief du matin, les connecteurs et les vidéos YouTube.
+But : à la fin, `Profil.md` est rempli, les exemples sont supprimés, chaque domaine a son état (actif, plus tard, non), la personne a fait sa première commande, et on lui a recommandé le brief du matin, les connecteurs et les vidéos YouTube.
 
-Plus tard, « branche mon agenda » ou « active les vidéos » : fais seulement l'étape 5 ou 6.
+Plus tard, « branche mon agenda » ou « active les vidéos » : fais seulement l'étape 5 ou 6. « Active le budget », « mets le sport en pause » : étape 7.
 
 ## 0. Vérifier la branche et l'accès à GitHub (sans rien dire si tout va bien)
 
@@ -37,7 +37,7 @@ Règles de ton :
 1. **Le principe, en trois phrases :** « Je suis un assistant qui agit pour vous. Je range ce que vous me dites dans des dossiers, comme des classeurs. Tout est enregistré dans votre espace GitHub privé, que vous seul voyez. »
 2. **Prénom.**
 3. **Ville.** Déduis-en l'heure, la langue et la monnaie, et fais-les confirmer en une fois. Exemple : « Lausanne : heure suisse, français, francs suisses. C'est bien ça ? »
-4. **Domaines.** Montre la liste avec ces exemples, puis demande lesquels retirer (par défaut : aucun) :
+4. **Domaines.** Montre la liste avec ces exemples. Pour chacun, trois choix : oui, plus tard, non (par défaut : oui). Dis qu'on pourra tout changer ensuite d'une phrase :
    - Agenda : « Dentiste mardi à 14 h. »
    - Contacts : « J'ai rencontré Marc Dubois, il travaille à l'EPFL. »
    - Journal : « Belle journée, balade au bord du lac. » (et les rêves)
@@ -46,14 +46,14 @@ Règles de ton :
    - Objectifs : « Cette semaine, je veux appeler l'assurance. »
    - Wiki : « Retiens cet article sur le sommeil. »
    Si on veut garder un domaine en partie (le journal sans les rêves), garde le dossier, écris la limite dans son `CONTEXT.md`, et annote la ligne correspondante de la table de routage de `AGENTS.md`.
-5. **Budget** (s'il est gardé). Propose ces catégories : Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers. Demande s'il faut en changer. Les plafonds peuvent attendre le premier relevé : dis-le.
+5. **Budget** (s'il est actif ; s'il est « plus tard », ces questions viendront à son activation). Propose ces catégories : Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers. Demande s'il faut en changer. Les plafonds peuvent attendre le premier relevé : dis-le.
 6. **Une préférence ?** « Une préférence pour mes réponses ? Par exemple : très courtes, me tutoyer. » Par défaut : aucune. N'écris que ce qui est dit.
 7. **Le brief du matin** (étape 4), **les connecteurs** (étape 5), **les vidéos** (étape 6) : une question à la fois, chacune facultative.
 8. **Écris et enregistre** (étape 3), puis dis en une phrase ce que tu as fait.
 9. **Première commande ensemble.** Propose de dicter un vrai rendez-vous. Range-le, puis montre où il est allé : sur github.com, dans votre espace, dossier `Agenda`, fichier `agenda.md`.
 10. **La voix.** « Sur le téléphone, touchez le micro du clavier, parlez, relisez, envoyez. »
 11. **Si ça se passe mal**, trois phrases à retenir : « Montre-moi ce que tu as changé. » « Annule ta dernière modification. » « Relis les règles du dossier et recommence. »
-12. **Récapitulatif** (étape 7).
+12. **Récapitulatif** (étape 8).
 
 ## 2 bis. Niveau rapide (habitué)
 
@@ -62,8 +62,8 @@ Si la ville n'est pas déjà dans le premier message, demande-la seule ; puis en
 ```
 Prénom :
 Fuseau / langue / monnaie : (déduits de la ville, ex. America/Montreal / français / CAD)
-Domaines à retirer : (aucun) — Agenda, Contacts, Journal, Budget, Sport, Objectifs, Wiki
-Catégories de budget : (Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers)
+Domaines plus tard / non : (aucun) — Agenda, Contacts, Journal, Budget, Sport, Objectifs, Wiki
+Catégories de budget, si actif : (Logement, Courses, Restaurants et sorties, Transport, Santé, Abonnements, Shopping, Loisirs et voyages, Divers)
 Heure du brief : (07:00)
 Préférences : (aucune)
 Connecteurs à brancher : (aucun) — Google Agenda, Gmail…
@@ -78,10 +78,10 @@ Puis les étapes 4, 5 et 6 en une ligne chacune, puis l'étape 3. Le récapitula
 
 ## 3. Écrire et enregistrer (les deux niveaux)
 
-1. Remplis `Profil.md` ; plus aucun `[à remplir]`.
-2. Si le budget est gardé, écris les catégories choisies dans `Budget/categories.md`.
+1. Remplis `Profil.md`, dont l'état de chaque domaine ; plus aucun `[à remplir]`.
+2. Si le budget est actif, écris les catégories choisies dans `Budget/categories.md`.
 3. Supprime tous les fichiers et lignes marqués « exemple ». Garde les fichiers `_modele.md` et les fichiers vides (`.gitkeep`).
-4. Pour chaque domaine retiré : supprime son dossier, sa ligne dans les deux tables de `AGENTS.md`, et sa mention dans `.claude/skills/brief-du-matin/SKILL.md`. Ne modifie ni `README.md` ni `ARCHITECTURE.md` : ils décrivent le gabarit complet.
+4. Ne supprime aucun dossier : un domaine « plus tard » ou « non » garde ses règles, prêtes pour le jour où on l'active. Ne modifie ni `AGENTS.md` ni le brief pour ça : ils lisent l'état dans `Profil.md`. Ne modifie pas non plus `README.md` ni `ARCHITECTURE.md`.
 5. Enregistre en un seul commit « Premier démarrage », après les étapes 4 à 6 : `git add -A`, `git commit`, `git pull --rebase`, `git push origin main`.
 
 ## 4. Le brief du matin (recommandé)
@@ -110,6 +110,14 @@ Explique : « YouTube bloque souvent les assistants comme moi. Pour résumer une
 - Ne demande jamais de coller la clé dans la conversation.
 - Note dans `Profil.md` (Vidéos YouTube) : « plus tard » ou « non » ; « clé à vérifier » tant qu'aucune vidéo n'a été lue, puis « actif » après le premier résumé réussi.
 
-## 7. Récapitulatif (les deux niveaux)
+## 7. Activer, mettre en pause ou exclure un domaine (plus tard)
 
-Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les exemples de l'étape 2.4 (adaptés à la ville) pour les domaines gardés. Ajoute une ligne : « Pour ajouter une fonction plus tard (tri des e-mails, lectures…), dites-le-moi : on la construira ensemble. »
+« Active le budget », « mets le sport en pause », « je ne veux plus le journal » :
+1. Change l'état du domaine dans la table Domaines de `Profil.md` (actif, plus tard, non).
+2. À l'activation, pose seulement les questions de ce domaine (Budget : les catégories, étape 2.5), puis donne un exemple de phrase.
+3. Ne supprime jamais de données : un domaine mis en pause garde ses fichiers.
+4. Un commit « Domaine <nom> : <état> », puis une ligne de réponse.
+
+## 8. Récapitulatif (les deux niveaux)
+
+Trois lignes : ce qui est configuré, où le voir, puis trois phrases à essayer tout de suite, prises dans les exemples de l'étape 2.4 (adaptés à la ville) pour les domaines actifs. Ajoute une ligne : « Pour ajouter une fonction plus tard (tri des e-mails, lectures…), dites-le-moi : on la construira ensemble. »

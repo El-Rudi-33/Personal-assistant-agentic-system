@@ -82,7 +82,7 @@ N'écris que les fichiers du plan validé.
 
 **Puis, dans les deux cas :**
 - `AGENTS.md` : une ligne dans « Où vivent les choses » et une dans « Route selon la demande », avec le chemin de la procédure dans la colonne Skill ;
-- `Profil.md` : le domaine dans « Domaines actifs », et le connecteur s'il y en a un ;
+- `Profil.md` : une ligne dans la table Domaines (état « actif »), et le connecteur s'il y en a un ;
 - `.claude/skills/brief-du-matin/SKILL.md` : seulement si la personne veut le voir dans son brief.
 
 Ne touche à aucun autre fichier, et jamais aux données des autres domaines.

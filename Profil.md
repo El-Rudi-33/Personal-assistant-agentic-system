@@ -12,9 +12,19 @@ Rempli au premier démarrage (skill `premier-demarrage`). Modifiable à tout mom
 - **Connecteurs :** [à remplir] (ex. aucun, Google Agenda)
 - **Vidéos YouTube (Supadata) :** [à remplir] (actif, plus tard ou non)
 
-## Domaines actifs
+## Domaines
 
-[à remplir] (ex. Agenda, Contacts, Journal, Budget, Sport, Objectifs, Wiki)
+État : **actif** (utilisé), **plus tard** (en pause, à activer quand vous voulez), **non** (pas intéressé). Changeable à tout moment : « active le budget », « mets le sport en pause ».
+
+| Domaine | État |
+|---|---|
+| Agenda | [à remplir] |
+| Contacts | [à remplir] |
+| Journal | [à remplir] |
+| Budget | [à remplir] |
+| Sport | [à remplir] |
+| Objectifs | [à remplir] |
+| Wiki | [à remplir] |
 
 ## Préférences
 

@@ -88,7 +88,7 @@ Objectifs/           objectifs.md, todo.md
 Wiki/                sources/, pages/, index.md, ajouts.md
 ```
 
-Ce README et `ARCHITECTURE.md` décrivent le gabarit complet, même si vous retirez des domaines. Les données incluses sont des exemples fictifs ; le premier démarrage les supprime.
+Ce README et `ARCHITECTURE.md` décrivent le gabarit complet, même si vous mettez des domaines en pause ou les excluez. Pour changer : « active le budget », « mets le sport en pause ». Les données incluses sont des exemples fictifs ; le premier démarrage les supprime.
 
 ## Crédit
 

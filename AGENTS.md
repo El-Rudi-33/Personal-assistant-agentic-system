@@ -36,7 +36,7 @@ Une même commande peut toucher plusieurs dossiers : traite chaque morceau dans 
 | un objectif, une tâche à faire | `Objectifs/` | `Objectifs/CONTEXT.md` | — |
 | une vidéo, un article, « ajoute à mon wiki », « que sais-je sur X » | `Wiki/` | `Wiki/CONTEXT.md` | `.claude/skills/ingerer-source/SKILL.md` |
 | « mon brief », « résume ma journée » | plusieurs | — | `.claude/skills/brief-du-matin/SKILL.md` |
-| « on commence », « configure mon agent », « branche mon agenda », « active les vidéos » | tout | — | `.claude/skills/premier-demarrage/SKILL.md` |
+| « on commence », « configure mon agent », « branche mon agenda », « active les vidéos », « active / mets en pause le budget » | tout | — | `.claude/skills/premier-demarrage/SKILL.md` |
 | une nouvelle fonction ou un nouveau domaine (« je voudrais un tri de mes e-mails », « suis mes lectures ») | tout | — | `.claude/skills/nouvelle-fonction/SKILL.md` |
 
 Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontrés au salon. »
@@ -44,6 +44,7 @@ Exemple : « Jeudi, déjeuner avec Léa Fontaine à 12 h 30, on s'est rencontré
 
 ## Règles
 
+- Avant d'entrer dans un dossier, regarde son état dans `Profil.md` (table Domaines). « plus tard » : dis en une phrase qu'il est en pause et propose de l'activer ; « non » : dis que ce domaine n'est pas utilisé, sans insister. N'écris rien dans un domaine qui n'est pas actif.
 - Ne lis que le `CONTEXT.md` du dossier où tu entres, et seulement les fichiers utiles. Ne lis pas tout le dossier.
 - Relis les fichiers à chaque demande, même tard dans une conversation : ne réponds jamais de mémoire.
 - N'invente rien : ni info, ni préférence, ni durée (« en 1 minute ») que tu n'as pas mesurée. Une info manque ou est ambiguë (date, nom proche d'un contact existant) : demande avant d'écrire.

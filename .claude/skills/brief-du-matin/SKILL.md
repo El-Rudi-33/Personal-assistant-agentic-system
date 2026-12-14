@@ -7,7 +7,7 @@ description: Préparer le brief du matin à partir de l'agenda, des objectifs, d
 
 Date du jour : celle du fuseau de `Profil.md` (`TZ=<fuseau> date`), pas celle de la machine. Relis les fichiers à chaque fois, même si tu crois les connaître.
 
-Lis, dans cet ordre, et seulement ces fichiers (saute ceux des domaines retirés) :
+Lis, dans cet ordre, et seulement ces fichiers (saute ceux des domaines qui ne sont pas « actif » dans `Profil.md`) :
 1. `Agenda/agenda.md` : les rendez-vous d'aujourd'hui, et ceux des 7 prochains jours
 2. `Objectifs/objectifs.md` et `Objectifs/todo.md` : objectifs de la semaine, tâches non cochées
 3. Le dernier fichier de `Journal/quotidien/` : ce qui s'est passé hier

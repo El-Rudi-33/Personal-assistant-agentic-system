@@ -1,6 +1,6 @@
 # Architecture du système
 
-Ce document décrit comment le système est construit : les couches, chaque dossier, chaque fichier, et le trajet d'une demande. Il décrit le gabarit complet, même si vous avez retiré des domaines.
+Ce document décrit comment le système est construit : les couches, chaque dossier, chaque fichier, et le trajet d'une demande. Il décrit le gabarit complet, même si des domaines sont en pause ou exclus.
 Pour l'installer et s'en servir, lisez le `README.md`. Ici, c'est la carte du moteur.
 
 ## En une phrase
@@ -35,7 +35,7 @@ Il demande d'abord si vous avez déjà utilisé un agent :
 - **Mode guidé** (débutant) : une question par message, chaque mot technique expliqué, une réponse proposée par défaut. Puis une première commande faite ensemble, la voix, le brief du matin expliqué clic par clic, et trois phrases de secours.
 - **Mode rapide** (habitué) : un seul message à remplir, puis un résumé de l'architecture et des points d'extension.
 
-Dans les deux cas : `Profil.md` est rempli, les exemples sont supprimés, les domaines non voulus sont retirés (dossier, ligne de la carte, ligne du brief), et tout est enregistré dans GitHub.
+Dans les deux cas : `Profil.md` est rempli, les exemples sont supprimés, chaque domaine reçoit un état dans `Profil.md` : actif, plus tard (en pause) ou non. Aucun dossier n'est supprimé : la carte et le brief lisent cet état, et « active le budget » remet un domaine en route, et tout est enregistré dans GitHub.
 
 ## Les couches de contexte
 
